@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ديوان رمضان ١٤٤٧ - البلوت وبنت السبيت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0a0f; --bg2:#111118; --bg3:#18181f; --bg4:#1e1e27;
+  --gold:#d4a843; --gold2:#f0c968;
+  --baloot:#e67e22; --sabeet:#2980b9;
+  --red:#c0392b; --green:#27ae60;
+  --cream:#f5efe0; --muted:#7a7585;
+  --border:rgba(212,168,67,0.15); --border2:rgba(212,168,67,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--cream);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:
+  radial-gradient(1px 1px at 8% 12%,rgba(212,168,67,.5) 0%,transparent 100%),
+  radial-gradient(1px 1px at 25% 45%,rgba(212,168,67,.3) 0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 45% 18%,rgba(212,168,67,.6) 0%,transparent 100%),
+  radial-gradient(1px 1px at 68% 75%,rgba(212,168,67,.3) 0%,transparent 100%),
+  radial-gradient(1px 1px at 82% 30%,rgba(212,168,67,.4) 0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 15% 80%,rgba(212,168,67,.35) 0%,transparent 100%),
+  radial-gradient(1px 1px at 92% 8%,rgba(212,168,67,.5) 0%,transparent 100%),
+  radial-gradient(1px 1px at 38% 88%,rgba(212,168,67,.2) 0%,transparent 100%),
+  radial-gradient(1px 1px at 72% 42%,rgba(212,168,67,.35) 0%,transparent 100%);
+  pointer-events:none;z-index:0;}
+.app{position:relative;z-index:1;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(10,10,15,.93);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--border);
+  padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;}
+.nav-logo{font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold);display:flex;align-items:center;gap:.4rem;cursor:pointer;flex-shrink:0;}
+.nav-moon{animation:floatMoon 3s ease-in-out infinite;}
+@keyframes floatMoon{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.nav-links{display:flex;gap:.25rem;flex:1;justify-content:center;}
+.nav-link{background:none;border:none;color:var(--muted);font-family:'Cairo',sans-serif;
+  font-size:.8rem;padding:.38rem .8rem;border-radius:50px;cursor:pointer;transition:all .2s;position:relative;}
+.nav-link:hover,.nav-link.active{color:var(--cream);background:var(--bg3);}
+.nbadge{position:absolute;top:0px;left:0px;background:var(--red);color:#fff;
+  width:15px;height:15px;border-radius:50%;font-size:.55rem;display:flex;align-items:center;justify-content:center;}
+.nav-right{display:flex;align-items:center;gap:.6rem;flex-shrink:0;}
+.nav-user{display:flex;align-items:center;gap:.5rem;background:var(--bg3);border:1px solid var(--border2);
+  padding:.32rem .85rem;border-radius:50px;font-size:.8rem;cursor:pointer;transition:border-color .2s;}
+.nav-user:hover{border-color:var(--gold);}
+.avatar{width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.68rem;font-weight:700;color:var(--bg);flex-shrink:0;}
+.av1{background:linear-gradient(135deg,#f39c12,#d35400)}
+.av2{background:linear-gradient(135deg,#27ae60,#1a6e3e)}
+.av3{background:linear-gradient(135deg,#2980b9,#1a5276)}
+.av4{background:linear-gradient(135deg,#8e44ad,#5b2c6f)}
+.av5{background:linear-gradient(135deg,#c0392b,#7b241c)}
+.av6{background:linear-gradient(135deg,#16a085,#0e6655)}
+.av7{background:linear-gradient(135deg,#e74c3c,#922b21)}
+.av8{background:linear-gradient(135deg,#f0c968,#d4a843)}
+
+/* MODAL */
+.mo{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:1rem;
+  opacity:0;pointer-events:none;transition:opacity .3s;}
+.mo.active{opacity:1;pointer-events:all;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:2.3rem;
+  width:100%;max-width:400px;transform:translateY(20px);transition:transform .3s;position:relative;}
+.mo.active .modal{transform:translateY(0);}
+.mc{position:absolute;top:.9rem;left:.9rem;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;}
+.mc:hover{color:var(--cream);}
+.mt{font-family:'Amiri',serif;font-size:1.7rem;color:var(--gold);text-align:center;margin-bottom:.25rem;}
+.ms{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:1.7rem;}
+.fg{margin-bottom:1rem;}
+.fl{font-size:.76rem;color:var(--muted);margin-bottom:.32rem;display:block;}
+.fi{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:.65rem .95rem;color:var(--cream);font-family:'Cairo',sans-serif;font-size:.86rem;transition:border-color .2s;outline:none;}
+.fi:focus{border-color:var(--gold);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.68rem 1.3rem;border-radius:50px;font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:.85rem;cursor:pointer;border:none;transition:all .2s;width:100%;}
+.bg{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--bg);}
+.bg:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(212,168,67,.3);}
+.bo{background:transparent;border:1px solid var(--border2);color:var(--cream);}
+.bo:hover{border-color:var(--gold);background:rgba(212,168,67,.06);}
+.msw{text-align:center;margin-top:.85rem;font-size:.78rem;color:var(--muted);}
+.msw span{color:var(--gold);cursor:pointer;font-weight:600;}
+.ferr{color:#e74c3c;font-size:.74rem;margin-top:.3rem;display:none;}
+.ferr.show{display:block;}
+
+/* PAGES */
+.page{display:none;padding-top:62px;min-height:100vh;}
+.page.active{display:block;}
+
+/* HOME */
+.hero{min-height:calc(100vh - 62px);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;}
+.hglow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:400px;background:radial-gradient(ellipse,rgba(212,168,67,.07) 0%,transparent 70%);pointer-events:none;}
+.hbadge{border:1px solid rgba(212,168,67,.4);color:var(--gold);padding:.38rem 1.3rem;border-radius:50px;
+  font-size:.74rem;letter-spacing:3px;margin-bottom:1.3rem;background:rgba(212,168,67,.06);animation:fadeUp .7s ease both;}
+.htitle{font-family:'Amiri',serif;font-size:clamp(2.5rem,7vw,5.5rem);font-weight:700;
+  background:linear-gradient(135deg,var(--gold2) 0%,var(--gold) 60%,#8b5a00 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:.8rem;line-height:1.15;animation:fadeUp .7s ease .15s both;}
+.hsub{font-size:clamp(.9rem,2.5vw,1.2rem);color:var(--cream);font-weight:300;
+  letter-spacing:2px;margin-bottom:2.3rem;animation:fadeUp .7s ease .3s both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+.vote-area{animation:fadeUp .7s ease .45s both;margin-bottom:2.3rem;width:100%;max-width:680px;}
+.varea-label{font-size:.7rem;color:var(--muted);letter-spacing:2px;margin-bottom:1rem;}
+.vcards{display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap;}
+.gc{background:var(--bg2);border:2px solid var(--border);border-radius:20px;
+  padding:1.7rem 1.9rem;cursor:pointer;transition:all .3s;min-width:210px;flex:1;max-width:270px;
+  text-align:center;position:relative;overflow:hidden;}
+.gc::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;}
+.gc.baloot-c::before{background:linear-gradient(135deg,rgba(230,126,34,.09) 0%,transparent 100%);}
+.gc.sabeet-c::before{background:linear-gradient(135deg,rgba(41,128,185,.09) 0%,transparent 100%);}
+.gc:hover::before{opacity:1;}
+.gc:hover{transform:translateY(-5px);}
+.gc.baloot-c:hover{border-color:var(--baloot);}
+.gc.sabeet-c:hover{border-color:var(--sabeet);}
+.gc.vb{border-color:var(--baloot);background:rgba(230,126,34,.07);}
+.gc.vs{border-color:var(--sabeet);background:rgba(41,128,185,.07);}
+.gemo{font-size:2.7rem;margin-bottom:.65rem;}
+.gname{font-family:'Amiri',serif;font-size:1.45rem;color:var(--cream);margin-bottom:.3rem;}
+.gtbadge{display:inline-block;font-size:.68rem;padding:.22rem .65rem;border-radius:50px;margin-bottom:.6rem;font-weight:600;}
+.bt{background:rgba(230,126,34,.14);color:var(--baloot);border:1px solid rgba(230,126,34,.3);}
+.st{background:rgba(41,128,185,.14);color:#5dade2;border:1px solid rgba(41,128,185,.3);}
+.vbw{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;margin:.5rem 0;}
+.vbi{height:100%;border-radius:3px;transition:width .9s ease;}
+.vbi.b{background:linear-gradient(90deg,#f39c12,var(--baloot));}
+.vbi.s{background:linear-gradient(90deg,#74b9ff,var(--sabeet));}
+.vcnt{font-size:.73rem;color:var(--muted);font-weight:600;}
+.wtag{display:inline-block;font-size:.63rem;padding:.14rem .58rem;border-radius:50px;
+  background:rgba(212,168,67,.14);color:var(--gold);border:1px solid rgba(212,168,67,.28);margin-top:.35rem;}
+
+/* DASHBOARD */
+.dash{max-width:1080px;margin:0 auto;padding:1.4rem;}
+.dtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem;}
+.dtitle{font-family:'Amiri',serif;font-size:1.75rem;color:var(--gold);}
+.dsub{font-size:.8rem;color:var(--muted);}
+.dcard{background:var(--bg2);border:1px solid var(--border);border-radius:15px;padding:1.2rem;}
+.ctitle{font-size:.7rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase;
+  margin-bottom:1rem;display:flex;align-items:center;gap:.45rem;}
+.ctitle::after{content:'';flex:1;height:1px;background:var(--border);}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+@media(max-width:680px){.dgrid{grid-template-columns:1fr;}}
+.vsc{background:var(--bg2);border:1px solid var(--border);border-radius:15px;padding:1.2rem;margin-bottom:1.2rem;}
+.vsr{display:flex;align-items:center;gap:.9rem;margin-bottom:.8rem;}
+.vsr:last-child{margin-bottom:0;}
+.vsl{font-family:'Amiri',serif;font-size:.95rem;min-width:125px;display:flex;align-items:center;gap:.35rem;}
+.vsb{flex:1;height:8px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden;}
+.vsf{height:100%;border-radius:4px;transition:width 1s ease;}
+.vsp{font-size:.8rem;font-weight:700;min-width:36px;text-align:left;}
+.vscnt{font-size:.72rem;color:var(--muted);min-width:50px;text-align:left;}
+.plist{display:flex;flex-direction:column;gap:.5rem;}
+.prow{display:flex;align-items:center;gap:.65rem;padding:.6rem .75rem;border-radius:10px;
+  background:var(--bg3);border:1px solid var(--border);transition:all .2s;}
+.prow:hover{border-color:var(--border2);}
+.pav{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:700;color:var(--bg);flex-shrink:0;}
+.pname{flex:1;font-size:.85rem;font-weight:600;}
+.pgame{font-size:.66rem;color:var(--muted);}
+.bsm{padding:.25rem .7rem;border-radius:50px;font-size:.7rem;font-family:'Cairo',sans-serif;
+  font-weight:700;cursor:pointer;border:none;transition:all .2s;}
+.binv{background:rgba(212,168,67,.12);color:var(--gold);border:1px solid rgba(212,168,67,.28);}
+.binv:hover{background:rgba(212,168,67,.2);}
+.bacc{background:rgba(39,174,96,.12);color:#2ecc71;border:1px solid rgba(39,174,96,.28);}
+.bacc:hover{background:rgba(39,174,96,.2);}
+.brej{background:rgba(192,57,43,.12);color:#e74c3c;border:1px solid rgba(192,57,43,.28);}
+.brej:hover{background:rgba(192,57,43,.2);}
+.rrow{display:flex;align-items:center;gap:.65rem;padding:.7rem .85rem;border-radius:10px;
+  background:var(--bg3);border:1px solid rgba(212,168,67,.17);margin-bottom:.55rem;}
+.rinfo{flex:1;}
+.rfrom{font-size:.84rem;font-weight:600;}
+.rgame{font-size:.7rem;color:var(--muted);}
+.racts{display:flex;gap:.38rem;}
+.spill{font-size:.7rem;font-weight:700;padding:.18rem .6rem;border-radius:50px;}
+.sp1{color:var(--gold);background:rgba(212,168,67,.1);}
+.sp2{color:#2ecc71;background:rgba(46,204,113,.1);}
+.sp3{color:#e74c3c;background:rgba(231,76,60,.1);}
+.tabnav{display:flex;gap:.35rem;margin-bottom:1.2rem;background:var(--bg2);
+  border:1px solid var(--border);border-radius:12px;padding:.32rem;}
+.tabbtn{flex:1;padding:.52rem;border-radius:8px;background:none;border:none;
+  color:var(--muted);font-family:'Cairo',sans-serif;font-size:.78rem;cursor:pointer;transition:all .2s;font-weight:600;}
+.tabbtn.active{background:var(--bg3);color:var(--gold);}
+.tabcon{display:none;}
+.tabcon.active{display:block;}
+.ibdg{display:inline-flex;align-items:center;justify-content:center;
+  background:var(--red);color:#fff;width:16px;height:16px;border-radius:50%;font-size:.58rem;font-weight:700;margin-right:.25rem;}
+.empty{text-align:center;padding:1.6rem;color:var(--muted);font-size:.83rem;}
+.eico{font-size:2rem;margin-bottom:.5rem;}
+
+/* CHAT */
+.chat-page{display:flex;height:calc(100vh - 62px);overflow:hidden;}
+.csidebar{width:270px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;}
+.cshead{padding:.9rem 1.1rem;border-bottom:1px solid var(--border);font-size:.7rem;letter-spacing:2px;color:var(--gold);}
+.cslist{flex:1;overflow-y:auto;padding:.4rem;}
+.croom{display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;border-radius:10px;
+  cursor:pointer;transition:all .2s;border:1px solid transparent;}
+.croom:hover{background:var(--bg3);}
+.croom.ar{background:var(--bg3);border-color:var(--border2);}
+.ricon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.rig{background:rgba(212,168,67,.1);}
+.rib{background:rgba(230,126,34,.14);}
+.ris{background:rgba(41,128,185,.14);}
+.rname{font-size:.83rem;font-weight:600;}
+.rlast{font-size:.68rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:125px;}
+.cmain{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.cheader{padding:.9rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.75rem;background:var(--bg2);}
+.chico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+.chname{font-family:'Amiri',serif;font-size:1.05rem;color:var(--cream);}
+.chsub{font-size:.7rem;color:var(--muted);}
+.cmessages{flex:1;overflow-y:auto;padding:1.1rem 1.4rem;display:flex;flex-direction:column;gap:.75rem;}
+.cmsg{display:flex;flex-direction:column;max-width:72%;}
+.cmsg.mine{align-self:flex-start;align-items:flex-start;}
+.cmsg.theirs{align-self:flex-end;align-items:flex-end;}
+.mbubble{padding:.6rem .95rem;border-radius:15px;font-size:.84rem;line-height:1.55;word-break:break-word;}
+.cmsg.mine .mbubble{background:var(--bg3);border:1px solid var(--border);border-radius:15px 15px 4px 15px;}
+.cmsg.theirs .mbubble{background:rgba(212,168,67,.11);border:1px solid rgba(212,168,67,.2);border-radius:15px 15px 15px 4px;}
+.mmeta{display:flex;align-items:center;gap:.38rem;margin-bottom:.22rem;}
+.mauth{font-size:.7rem;font-weight:700;color:var(--gold);}
+.mtime{font-size:.64rem;color:var(--muted);}
+.cinput-area{padding:.9rem 1.4rem;border-top:1px solid var(--border);display:flex;gap:.65rem;}
+.cinput{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:50px;
+  padding:.62rem 1.1rem;color:var(--cream);font-family:'Cairo',sans-serif;font-size:.85rem;outline:none;transition:border-color .2s;}
+.cinput:focus{border-color:var(--gold);}
+.csend{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--bg);border:none;
+  border-radius:50px;padding:.62rem 1.2rem;font-family:'Cairo',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.csend:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(212,168,67,.28);}
+.cnone{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted);flex-direction:column;gap:.7rem;}
+@media(max-width:580px){.csidebar{width:200px;}.cmsg{max-width:88%;}}
+
+/* PROFILE */
+.prof-page{max-width:660px;margin:0 auto;padding:1.7rem;}
+.pcard{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:2rem;text-align:center;margin-bottom:1.2rem;}
+.pavlg{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;font-weight:700;color:var(--bg);margin:0 auto .85rem;border:3px solid var(--gold);}
+.pnm{font-family:'Amiri',serif;font-size:1.85rem;color:var(--cream);margin-bottom:.22rem;}
+.pjn{font-size:.76rem;color:var(--muted);margin-bottom:1.2rem;}
+.pstats{display:flex;justify-content:center;gap:2rem;padding-top:1.2rem;border-top:1px solid var(--border);}
+.sbox{text-align:center;}
+.snum{font-size:1.65rem;font-weight:700;color:var(--gold);}
+.slbl{font-size:.7rem;color:var(--muted);}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.7rem;right:1.7rem;z-index:999;background:var(--bg2);
+  border:1px solid var(--border2);border-radius:12px;padding:.8rem 1.1rem;
+  display:flex;align-items:center;gap:.55rem;font-size:.83rem;
+  box-shadow:0 8px 30px rgba(0,0,0,.5);transform:translateX(120%);transition:transform .4s ease;max-width:280px;}
+.toast.show{transform:translateX(0);}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="nav-moon">🌙</span> ديوان رمضان ١٤٤٧</div>
+  <div class="nav-links" id="navlinks" style="display:none;">
+    <button class="nav-link" id="nl-d" onclick="goTo('dashboard')">الديوان</button>
+    <button class="nav-link" id="nl-c" onclick="goTo('chat')">الدردشة <span class="nbadge" id="chatbdg" style="display:none"></span></button>
+    <button class="nav-link" id="nl-p" onclick="goTo('profile')">حسابي</button>
+  </div>
+  <div class="nav-right">
+    <div id="authbtns" style="display:flex;gap:.55rem;">
+      <button class="btn bo" style="width:auto;padding:.34rem .85rem;font-size:.78rem;" onclick="openModal('login')">دخول</button>
+      <button class="btn bg" style="width:auto;padding:.34rem .85rem;font-size:.78rem;" onclick="openModal('register')">تسجيل</button>
+    </div>
+    <div id="userinfo" style="display:none;">
+      <div class="nav-user" onclick="goTo('profile')">
+        <div class="avatar" id="navav"></div>
+        <span id="navname" style="font-size:.8rem;"></span>
+        <span style="color:var(--muted);font-size:.68rem;">▾</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MODAL -->
+<div class="mo" id="mo" onclick="closeBg(event)">
+  <div class="modal">
+    <button class="mc" onclick="closeModal()">✕</button>
+    <div id="fl">
+      <div class="mt">🌙 أهلاً</div>
+      <p class="ms">سجّل دخولك للانضمام للديوان</p>
+      <div class="fg"><label class="fl">اسمك</label>
+        <input class="fi" id="lin" type="text" placeholder="ادخل اسمك" autocomplete="off">
+        <div class="ferr" id="lerr">الاسم غير موجود – يمكنك التسجيل أولاً</div></div>
+      <button class="btn bg" onclick="doLogin()">دخول 🎴</button>
+      <div class="msw">ما عندك حساب؟ <span onclick="switchForm('register')">سجّل الآن</span></div>
+    </div>
+    <div id="fr" style="display:none;">
+      <div class="mt">✨ انضم للديوان</div>
+      <p class="ms">رمضان ١٤٤٧ – ليالٍ من المتعة</p>
+      <div class="fg"><label class="fl">اسمك الكامل</label>
+        <input class="fi" id="rin" type="text" placeholder="مثال: محمد الغامدي" autocomplete="off">
+        <div class="ferr" id="rerr">الاسم مسجل مسبقاً</div></div>
+      <div class="fg"><label class="fl">لعبتك المفضلة</label>
+        <select class="fi" id="rg">
+          <option value="baloot">🃏 بلوت</option>
+          <option value="sabeet">🎴 بنت السبيت</option>
+          <option value="both">كلاهما</option>
+        </select></div>
+      <button class="btn bg" onclick="doRegister()">إنشاء الحساب 🎉</button>
+      <div class="msw">عندك حساب؟ <span onclick="switchForm('login')">سجّل دخول</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hglow"></div>
+    <div class="hbadge">رمضان المبارك ١٤٤٧ هـ</div>
+    <h1 class="htitle">ديوان الألعاب</h1>
+    <p class="hsub">صوّت على لعبة الليلة • شكّل فريقك • العب مع الأحباب</p>
+    <div class="vote-area">
+      <div class="varea-label">كل لعبة لها وقتها — صوّت وانتظر فريقك</div>
+      <div class="vcards">
+        <div class="gc baloot-c" id="crd-b" onclick="castVote('baloot')">
+          <div class="gemo">🃏</div>
+          <div class="gname">بلوت</div>
+          <div class="gtbadge bt">⏰ بعد العشاء – ١١ مساءً</div>
+          <div style="font-size:.7rem;color:var(--muted);margin-bottom:.55rem;">٤ لاعبين لكل طاولة</div>
+          <div class="vbw"><div class="vbi b" id="vb-b" style="width:50%"></div></div>
+          <div class="vcnt" id="vc-b">٠ صوت</div>
+        </div>
+        <div class="gc sabeet-c" id="crd-s" onclick="castVote('sabeet')">
+          <div class="gemo">🎴</div>
+          <div class="gname">بنت السبيت</div>
+          <div class="gtbadge st">⏰ بعد منتصف الليل</div>
+          <div style="font-size:.7rem;color:var(--muted);margin-bottom:.55rem;">٤ لاعبين لكل طاولة</div>
+          <div class="vbw"><div class="vbi s" id="vb-s" style="width:50%"></div></div>
+          <div class="vcnt" id="vc-s">٠ صوت</div>
+        </div>
+      </div>
+      <div id="wtag" style="margin-top:.9rem;"></div>
+    </div>
+    <button class="btn bg" style="width:auto;padding:.82rem 2.2rem;" onclick="requireAuth('dashboard')">
+      🎮 انضم للديوان وشوف اللاعبين
+    </button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page">
+  <div class="dash">
+    <div class="dtop">
+      <div><div class="dtitle">لوحة الديوان</div><div class="dsub" id="dgreet"></div></div>
+    </div>
+    <div class="vsc">
+      <div class="ctitle">📊 تصويت الليلة</div>
+      <div class="vsr">
+        <div class="vsl" style="color:var(--baloot);">🃏 بلوت</div>
+        <div class="vsb"><div class="vsf" id="dvb-b" style="background:linear-gradient(90deg,#f39c12,var(--baloot));width:0%"></div></div>
+        <div class="vsp" style="color:var(--baloot);" id="dvp-b">0%</div>
+        <div class="vscnt" id="dvc-b">٠ صوت</div>
+      </div>
+      <div class="vsr">
+        <div class="vsl" style="color:#5dade2;">🎴 بنت السبيت</div>
+        <div class="vsb"><div class="vsf" id="dvb-s" style="background:linear-gradient(90deg,#74b9ff,var(--sabeet));width:0%"></div></div>
+        <div class="vsp" style="color:#5dade2;" id="dvp-s">0%</div>
+        <div class="vscnt" id="dvc-s">٠ صوت</div>
+      </div>
+    </div>
+    <div class="tabnav">
+      <button class="tabbtn active" onclick="switchTab('players',this)">👥 اللاعبون</button>
+      <button class="tabbtn" onclick="switchTab('requests',this)">📩 طلبات <span class="ibdg" id="rbdg" style="display:none"></span></button>
+      <button class="tabbtn" onclick="switchTab('sent',this)">📤 مرسلة</button>
+    </div>
+    <div class="tabcon active" id="tab-players">
+      <div class="dcard"><div class="ctitle">اللاعبون المسجلون</div><div class="plist" id="pl"></div></div>
+    </div>
+    <div class="tabcon" id="tab-requests">
+      <div class="dcard"><div class="ctitle">طلبات اللعب الواردة</div><div id="il"></div></div>
+    </div>
+    <div class="tabcon" id="tab-sent">
+      <div class="dcard"><div class="ctitle">طلباتي المرسلة</div><div id="sl"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div id="page-chat" class="page">
+  <div class="chat-page">
+    <div class="csidebar">
+      <div class="cshead">✦ غرف الدردشة</div>
+      <div class="cslist">
+        <div class="croom" id="ri-general" onclick="openRoom('general')">
+          <div class="ricon rig">💬</div>
+          <div style="flex:1;min-width:0;">
+            <div class="rname">الديوان العام</div>
+            <div class="rlast" id="rl-general">أهلاً وسهلاً...</div>
+          </div>
+        </div>
+        <div class="croom" id="ri-baloot" onclick="openRoom('baloot')">
+          <div class="ricon rib">🃏</div>
+          <div style="flex:1;min-width:0;">
+            <div class="rname">غرفة البلوت</div>
+            <div class="rlast" id="rl-baloot">يلا نبدأ...</div>
+          </div>
+        </div>
+        <div class="croom" id="ri-sabeet" onclick="openRoom('sabeet')">
+          <div class="ricon ris">🎴</div>
+          <div style="flex:1;min-width:0;">
+            <div class="rname">غرفة بنت السبيت</div>
+            <div class="rlast" id="rl-sabeet">من معي؟</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cmain">
+      <div class="cnone" id="cnone"><div style="font-size:2.3rem;">💬</div><div>اختار غرفة من القائمة</div></div>
+      <div id="cview" style="display:none;flex-direction:column;overflow:hidden;flex:1;">
+        <div class="cheader">
+          <div class="chico" id="chico"></div>
+          <div><div class="chname" id="chname"></div><div class="chsub" id="chsub"></div></div>
+        </div>
+        <div class="cmessages" id="cmsgs"></div>
+        <div class="cinput-area">
+          <input class="cinput" id="cinput" placeholder="اكتب رسالتك..." onkeydown="onKey(event)" autocomplete="off">
+          <button class="csend" onclick="sendMsg()">إرسال ←</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="page-profile" class="page">
+  <div class="prof-page">
+    <div class="pcard">
+      <div class="pavlg" id="pavlg"></div>
+      <div class="pnm" id="pnm"></div>
+      <div class="pjn" id="pjn"></div>
+      <div class="pstats">
+        <div class="sbox"><div class="snum" id="pss">0</div><div class="slbl">أرسلتها</div></div>
+        <div class="sbox"><div class="snum" id="psr">0</div><div class="slbl">وصلتك</div></div>
+        <div class="sbox"><div class="snum" id="psa">0</div><div class="slbl">قبلتها</div></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="ctitle">إعدادات اللعبة</div>
+      <div class="fg" style="margin-top:.4rem;">
+        <label class="fl">لعبتك المفضلة</label>
+        <select class="fi" id="profg" onchange="updatePref()">
+          <option value="baloot">🃏 بلوت</option>
+          <option value="sabeet">🎴 بنت السبيت</option>
+          <option value="both">كلاهما</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:.75rem;margin-top:.9rem;">
+      <button class="btn bo" onclick="goTo('dashboard')">الديوان</button>
+      <button class="btn bo" style="border-color:rgba(192,57,43,.4);color:#e74c3c;" onclick="doLogout()">تسجيل خروج</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast"><span id="tico"></span><span id="tmsg"></span></div>
+
+<script>
+const AVS=['av1','av2','av3','av4','av5','av6','av7','av8'];
+const GN={baloot:'🃏 بلوت',sabeet:'🎴 بنت السبيت',both:'كلاهما'};
+const ROOMS={
+  general:{name:'الديوان العام',icon:'💬',cls:'rig',sub:'مكان لكل الحديث'},
+  baloot:{name:'غرفة البلوت',icon:'🃏',cls:'rib',sub:'٤ لاعبين – بعد العشاء'},
+  sabeet:{name:'غرفة بنت السبيت',icon:'🎴',cls:'ris',sub:'٤ لاعبين – بعد منتصف الليل'}
+};
+
+let S={me:null,users:{},votes:{baloot:0,sabeet:0},requests:[],nextR:1,
+       msgs:{general:[],baloot:[],sabeet:[]},curRoom:null};
+
+function seed(){
+  const demo=[
+    {name:'سعود الحربي',game:'baloot',av:'av1'},
+    {name:'فيصل المطيري',game:'sabeet',av:'av2'},
+    {name:'عبدالله القحطاني',game:'both',av:'av3'},
+    {name:'تركي الشمري',game:'baloot',av:'av4'},
+    {name:'بندر العتيبي',game:'sabeet',av:'av5'},
+  ];
+  S.votes={baloot:3,sabeet:2};
+  demo.forEach(d=>{ S.users[d.name]={name:d.name,game:d.game,av:d.av,joinedAt:'رمضان ١٤٤٧',voted:d.game==='both'?null:d.game,sS:0,sR:0,sA:0}; });
+  S.msgs.general=[
+    {room:'general',auth:'سعود الحربي',av:'av1',text:'وش اللعبة الليلة يا شباب؟',time:'٩:٠٠ م'},
+    {room:'general',auth:'فيصل المطيري',av:'av2',text:'أصوّت على البلوت والله',time:'٩:٠٢ م'},
+    {room:'general',auth:'عبدالله القحطاني',av:'av3',text:'أنا مع بنت السبيت 🎴',time:'٩:٠٥ م'},
+  ];
+  S.msgs.baloot=[
+    {room:'baloot',auth:'سعود الحربي',av:'av1',text:'يلا نجمع أربعة ونبدأ!',time:'٩:١٠ م'},
+    {room:'baloot',auth:'تركي الشمري',av:'av4',text:'أنا حاضر 🃏',time:'٩:١١ م'},
+  ];
+  S.msgs.sabeet=[
+    {room:'sabeet',auth:'فيصل المطيري',av:'av2',text:'من معي في بنت السبيت؟',time:'٩:٣٠ م'},
+    {room:'sabeet',auth:'بندر العتيبي',av:'av5',text:'أنا والله، يلا نجمع الأربعة',time:'٩:٣٢ م'},
+  ];
+}
+
+async function save(){
+  try{ await window.storage.set('d47',JSON.stringify({users:S.users,votes:S.votes,requests:S.requests,nextR:S.nextR,msgs:S.msgs})); }catch(e){}
+}
+async function load(){
+  try{
+    const r=await window.storage.get('d47');
+    if(r){const d=JSON.parse(r.value);S.users=d.users||{};S.votes=d.votes||{baloot:0,sabeet:0};S.requests=d.requests||[];S.nextR=d.nextR||1;S.msgs=d.msgs||{general:[],baloot:[],sabeet:[]};}
+    else{seed();await save();}
+  }catch(e){seed();}
+}
+async function loadMe(){
+  try{const r=await window.storage.get('d47me');if(r&&S.users[r.value]){S.me=S.users[r.value];showIn();}}catch(e){}
+}
+(async()=>{await load();await loadMe();updateHomeVotes();updateDashVotes();})();
+
+// NAV
+function goTo(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));
+  const m={dashboard:'nl-d',chat:'nl-c',profile:'nl-p'};
+  if(m[p]){const el=document.getElementById(m[p]);if(el)el.classList.add('active');}
+  if(p==='dashboard')renderDash();
+  if(p==='profile')renderProf();
+  if(p==='chat')renderSidebar();
+  window.scrollTo(0,0);
+}
+function requireAuth(p){if(!S.me){openModal('login');return;}goTo(p);}
+
+// MODAL
+function openModal(f){document.getElementById('mo').classList.add('active');switchForm(f);}
+function closeModal(){document.getElementById('mo').classList.remove('active');clearE();}
+function closeBg(e){if(e.target.id==='mo')closeModal();}
+function switchForm(f){document.getElementById('fl').style.display=f==='login'?'block':'none';document.getElementById('fr').style.display=f==='register'?'block':'none';clearE();}
+function clearE(){document.querySelectorAll('.ferr').forEach(e=>e.classList.remove('show'));}
+
+// AUTH
+async function doLogin(){
+  const name=document.getElementById('lin').value.trim();if(!name)return;
+  if(!S.users[name]){document.getElementById('lerr').classList.add('show');return;}
+  S.me=S.users[name];try{await window.storage.set('d47me',name);}catch(e){}
+  closeModal();showIn();showToast('🎉','أهلاً '+name+'!');goTo('dashboard');
+}
+async function doRegister(){
+  const name=document.getElementById('rin').value.trim();const game=document.getElementById('rg').value;if(!name)return;
+  if(S.users[name]){document.getElementById('rerr').classList.add('show');return;}
+  const av=AVS[Object.keys(S.users).length%AVS.length];
+  S.users[name]={name,game,av,joinedAt:'رمضان ١٤٤٧',voted:null,sS:0,sR:0,sA:0};
+  S.me=S.users[name];await save();try{await window.storage.set('d47me',name);}catch(e){}
+  closeModal();showIn();showToast('✨','مرحباً بك يا '+name+'!');goTo('dashboard');
+}
+async function doLogout(){
+  S.me=null;try{await window.storage.delete('d47me');}catch(e){}
+  document.getElementById('authbtns').style.display='flex';document.getElementById('userinfo').style.display='none';
+  document.getElementById('navlinks').style.display='none';goTo('home');showToast('👋','إلى اللقاء!');
+}
+function showIn(){
+  const u=S.me;
+  document.getElementById('authbtns').style.display='none';document.getElementById('userinfo').style.display='flex';document.getElementById('navlinks').style.display='flex';
+  const av=document.getElementById('navav');av.textContent=u.name[0];av.className='avatar '+u.av;
+  document.getElementById('navname').textContent=u.name;
+  updateHomeVotes();
+}
+
+// VOTES
+async function castVote(game){
+  if(!S.me){openModal('login');showToast('🌙','سجّل دخول للتصويت');return;}
+  if(S.me.voted){showToast('✋','صوّتت من قبل على '+GN[S.me.voted]);return;}
+  S.votes[game]++;S.me.voted=game;S.users[S.me.name].voted=game;await save();
+  updateHomeVotes();updateDashVotes();showToast('✅','تم تسجيل صوتك على '+GN[game]);
+}
+function updateHomeVotes(){
+  const b=S.votes.baloot,s=S.votes.sabeet,t=b+s||1;
+  const bp=Math.round(b/t*100),sp=100-bp;
+  document.getElementById('vb-b').style.width=bp+'%';document.getElementById('vb-s').style.width=sp+'%';
+  document.getElementById('vc-b').textContent=b+' صوت';document.getElementById('vc-s').textContent=s+' صوت';
+  const wt=document.getElementById('wtag');
+  if(b+s>0)wt.innerHTML=`<span class="wtag">${b>=s?'🃏 البلوت يتصدر!':'🎴 بنت السبيت تتصدر!'}</span>`;
+  if(S.me?.voted){
+    document.getElementById('crd-b').className='gc baloot-c'+(S.me.voted==='baloot'?' vb':'');
+    document.getElementById('crd-s').className='gc sabeet-c'+(S.me.voted==='sabeet'?' vs':'');
+  }
+}
+function updateDashVotes(){
+  const b=S.votes.baloot,s=S.votes.sabeet,t=b+s||1;
+  const bp=Math.round(b/t*100),sp=100-bp;
+  const db=document.getElementById('dvb-b');const ds=document.getElementById('dvb-s');
+  if(db){db.style.width=bp+'%';document.getElementById('dvp-b').textContent=bp+'%';document.getElementById('dvc-b').textContent=b+' صوت';}
+  if(ds){ds.style.width=sp+'%';document.getElementById('dvp-s').textContent=sp+'%';document.getElementById('dvc-s').textContent=s+' صوت';}
+}
+
+// DASHBOARD
+function renderDash(){
+  if(!S.me)return;updateDashVotes();
+  document.getElementById('dgreet').textContent='أهلاً '+S.me.name+' 👋 — رمضان كريم';
+  renderPl();renderIl();renderSl();updBdg();
+}
+function renderPl(){
+  const el=document.getElementById('pl');
+  const others=Object.values(S.users).filter(u=>u.name!==S.me?.name);
+  if(!others.length){el.innerHTML=emp('🎴','ما في لاعبين مسجلين بعد');return;}
+  el.innerHTML=others.map(p=>{
+    const exist=S.requests.find(r=>r.from===S.me?.name&&r.to===p.name&&r.status==='pending');
+    const acc=S.requests.find(r=>r.from===S.me?.name&&r.to===p.name&&r.status==='accepted');
+    let btn='';
+    if(acc)btn='<span style="font-size:.7rem;color:#2ecc71;font-weight:700;">✓ مقبول</span>';
+    else if(exist)btn='<span style="font-size:.7rem;color:var(--muted);">⏳ معلّق</span>';
+    else if(S.me)btn=`<button class="bsm binv" onclick="sendReq('${p.name.replace(/'/g,"\\'")}')">طلب لعب</button>`;
+    return`<div class="prow"><div class="pav ${p.av}">${p.name[0]}</div>
+      <div style="flex:1"><div class="pname">${p.name}</div><div class="pgame">${GN[p.game]||''}</div></div>${btn}</div>`;
+  }).join('');
+}
+function renderIl(){
+  const el=document.getElementById('il');
+  const inc=S.requests.filter(r=>r.to===S.me?.name&&r.status==='pending');
+  if(!inc.length){el.innerHTML=emp('📭','ما في طلبات واردة');return;}
+  el.innerHTML=inc.map(r=>`<div class="rrow"><div class="pav ${S.users[r.from]?.av||'av1'}">${r.from[0]}</div>
+    <div class="rinfo"><div class="rfrom">${r.from}</div><div class="rgame">يريد يلعب ${GN[r.game]||r.game}</div></div>
+    <div class="racts"><button class="bsm bacc" onclick="respondReq(${r.id},'accepted')">✓ قبول</button>
+    <button class="bsm brej" onclick="respondReq(${r.id},'rejected')">✕</button></div></div>`).join('');
+}
+function renderSl(){
+  const el=document.getElementById('sl');const sent=S.requests.filter(r=>r.from===S.me?.name);
+  if(!sent.length){el.innerHTML=emp('📤','ما أرسلت طلبات بعد');return;}
+  const sm={pending:'⏳ معلّق',accepted:'✅ مقبول',rejected:'❌ مرفوض'};
+  const sc={pending:'sp1',accepted:'sp2',rejected:'sp3'};
+  el.innerHTML=sent.map(r=>`<div class="rrow"><div class="pav ${S.users[r.to]?.av||'av1'}">${r.to[0]}</div>
+    <div class="rinfo"><div class="rfrom">إلى: ${r.to}</div><div class="rgame">${GN[r.game]||r.game}</div></div>
+    <span class="spill ${sc[r.status]}">${sm[r.status]}</span></div>`).join('');
+}
+function updBdg(){
+  const n=S.requests.filter(r=>r.to===S.me?.name&&r.status==='pending').length;
+  const b=document.getElementById('rbdg');if(b){b.style.display=n?'inline-flex':'none';b.textContent=n;}
+}
+async function sendReq(to){
+  if(!S.me)return;
+  const game=S.me.game==='both'?(S.votes.baloot>=S.votes.sabeet?'baloot':'sabeet'):S.me.game;
+  const req={id:S.nextR++,from:S.me.name,to,game,status:'pending'};
+  S.requests.push(req);S.users[S.me.name].sS=(S.users[S.me.name].sS||0)+1;
+  S.users[to].sR=(S.users[to].sR||0)+1;await save();renderDash();showToast('📩','تم إرسال طلب اللعب لـ '+to);
+}
+async function respondReq(id,status){
+  const r=S.requests.find(x=>x.id===id);if(!r)return;r.status=status;
+  if(status==='accepted'){S.users[r.to].sA=(S.users[r.to].sA||0)+1;showToast('🎮','قبلت اللعب مع '+r.from);}
+  else showToast('👍','تم رفض الطلب');await save();renderDash();
+}
+function switchTab(tab,btn){
+  document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tabcon').forEach(c=>c.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');btn.classList.add('active');
+}
+
+// CHAT
+function renderSidebar(){
+  ['general','baloot','sabeet'].forEach(r=>{
+    const msgs=S.msgs[r];const last=msgs[msgs.length-1];
+    const el=document.getElementById('rl-'+r);
+    if(el&&last)el.textContent=(last.auth.split(' ')[0])+': '+last.text;
+  });
+}
+function openRoom(room){
+  if(!S.me){showToast('🌙','سجّل دخول أولاً');return;}
+  S.curRoom=room;
+  document.querySelectorAll('.croom').forEach(x=>x.classList.remove('ar'));
+  document.getElementById('ri-'+room).classList.add('ar');
+  const R=ROOMS[room];
+  const ico=document.getElementById('chico');
+  ico.className='chico '+R.cls;ico.textContent=R.icon;
+  document.getElementById('chname').textContent=R.name;
+  document.getElementById('chsub').textContent=R.sub;
+  document.getElementById('cnone').style.display='none';
+  const cv=document.getElementById('cview');cv.style.display='flex';cv.style.flexDirection='column';cv.style.overflow='hidden';cv.style.flex='1';
+  renderMsgs();
+}
+function renderMsgs(){
+  const el=document.getElementById('cmsgs');
+  const msgs=S.msgs[S.curRoom]||[];
+  el.innerHTML=msgs.map(m=>{
+    const mine=m.auth===S.me?.name;
+    return`<div class="cmsg ${mine?'mine':'theirs'}">
+      <div class="mmeta"><span class="mauth">${m.auth}</span><span class="mtime">${m.time}</span></div>
+      <div class="mbubble">${m.text}</div></div>`;
+  }).join('');
+  el.scrollTop=el.scrollHeight;
+}
+function onKey(e){if(e.key==='Enter')sendMsg();}
+async function sendMsg(){
+  if(!S.me||!S.curRoom)return;
+  const inp=document.getElementById('cinput');const text=inp.value.trim();if(!text)return;
+  const now=new Date();const h=now.getHours(),mn=String(now.getMinutes()).padStart(2,'0');
+  const ampm=h>=12?'م':'ص';const hr12=h%12||12;
+  const msg={room:S.curRoom,auth:S.me.name,av:S.me.av,text,time:hr12+':'+mn+' '+ampm};
+  S.msgs[S.curRoom].push(msg);inp.value='';await save();renderMsgs();renderSidebar();
+}
+
+// PROFILE
+function renderProf(){
+  const u=S.me;if(!u)return;
+  const el=document.getElementById('pavlg');el.className='pavlg '+u.av;el.textContent=u.name[0];
+  document.getElementById('pnm').textContent=u.name;document.getElementById('pjn').textContent='انضم في '+u.joinedAt;
+  document.getElementById('pss').textContent=u.sS||0;document.getElementById('psr').textContent=u.sR||0;document.getElementById('psa').textContent=u.sA||0;
+  document.getElementById('profg').value=u.game;
+}
+async function updatePref(){
+  if(!S.me)return;const v=document.getElementById('profg').value;S.me.game=v;S.users[S.me.name].game=v;await save();showToast('✅','تم تحديث تفضيلك');
+}
+
+function emp(ico,msg){return`<div class="empty"><div class="eico">${ico}</div>${msg}</div>`;}
+let tt;
+function showToast(ico,msg){
+  document.getElementById('tico').textContent=ico;document.getElementById('tmsg').textContent=msg;
+  const t=document.getElementById('toast');t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3400);
+}
+</script>
+</body>
+</html>
